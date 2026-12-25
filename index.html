@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer and marketing analytics projects · Guo Xiaojun</title>
+<meta name="description" content="Six personal projects on campaigns, customer value, marketing budget, forecasting, pricing and model monitoring. One question and one answer each.">
+<meta property="og:title" content="Customer and marketing analytics projects · Guo Xiaojun">
+<meta property="og:description" content="Six business questions, each answered with data.">
+<style>
+:root{color-scheme:light;--page:#fff;--ink:#191919;--ink2:#5a5e5e;--rule:#dfe3e2;--grid:#ececec;--s1:#257de0;--s2:#f47230;--teal:#2b6f69;--soft:#eef5f4;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#151616;--ink:#efefef;--ink2:#a9adad;--rule:#323535;--grid:#2a2c2c;--s1:#338ced;--s2:#e76624;--teal:#79c2ba;--soft:#1d2c2a;--link:#84b9f3}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:44px 24px 56px}
+p{margin:0}a{color:var(--link)}
+a:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--s1);outline-offset:3px}
+.by{color:var(--teal);font-weight:600}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 10px;text-wrap:balance}
+.lead{max-width:680px}
+.data{color:var(--ink2);max-width:680px;margin-top:8px}
+.index{border-top:3px solid var(--teal);margin:28px 0 0;padding:0;list-style:none}
+.index li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 28px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.index a{font-weight:600;text-decoration:none}.index a:hover{text-decoration:underline}
+section{padding-top:52px}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.012em;margin:0 0 6px;text-wrap:balance}
+.answer{font-size:18px;line-height:1.5;max-width:720px}
+.setup{color:var(--ink2);max-width:720px;margin-top:8px}
+.figs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 40px;margin:22px 0 4px}
+.figs.one{grid-template-columns:minmax(0,1fr)}
+figure{margin:0;min-width:0}
+figcaption{font-size:15px;font-weight:600;line-height:1.4}
+figcaption span{display:block;font-weight:400;color:var(--ink2);font-size:14px}
+.legend{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.dot{border-radius:50%}.legend i.ring{border-radius:50%;background:none;border:2px solid var(--ink)}
+svg{display:block;width:100%;margin-top:8px;overflow:visible;touch-action:pan-y}
+svg text{fill:var(--ink2);font-size:13px;font-family:inherit}svg text.v{fill:var(--ink);font-variant-numeric:tabular-nums}svg text.n{fill:var(--ink)}
+.next{max-width:720px;margin-top:14px}
+.how{color:var(--ink2);max-width:720px;margin-top:8px;font-size:15px}
+.links{margin-top:8px;font-size:15px;display:flex;gap:4px 20px;flex-wrap:wrap}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--ink2);width:max-content}
+.tw{overflow-x:auto}table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 14px 4px 0;border-bottom:1px solid var(--grid);white-space:nowrap}th{font-weight:600;color:var(--ink2)}
+th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--page);border:1px solid var(--rule);border-radius:7px;box-shadow:0 4px 16px rgba(0,0,0,.16);padding:7px 10px;font-size:14px;line-height:1.4;opacity:0;z-index:9;max-width:260px}
+#tip b{display:block}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:16px;color:var(--ink2);font-size:15px}
+@media(max-width:760px){main{padding:26px 18px 40px}h1{font-size:27px}h2{font-size:22px}.answer{font-size:17px}.figs{grid-template-columns:minmax(0,1fr)}.index li{grid-template-columns:minmax(0,1fr)}section{padding-top:42px}}
+@media print{section{break-inside:avoid}details{display:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="by">Guo Xiaojun · Data Scientist, Singapore</p>
+<h1>Six business questions, answered with data</h1>
+<p class="lead">Personal projects on campaigns, customer value, marketing budgets, forecasting, pricing and model monitoring.</p>
+<p class="data">Visitor arrivals use public data from SingStat. The other five use simulated data with known answers built in, so the results can be checked. No employer or bank data is used.</p>
+
+<ol class="index">
+<li><a href="#campaigns">Which campaigns really brought in customers?</a><span>Four of five did. One lowered applications.</span></li>
+<li><a href="#customer-value">Which customers should get an offer to stay?</a><span>The valuable ones at risk, not simply those most likely to leave.</span></li>
+<li><a href="#marketing-mix">Where should the marketing budget go?</a><span>Away from paid search, towards YouTube and TikTok.</span></li>
+<li><a href="#visitors">How many visitors will Singapore get next month?</a><span>Forecast error of 10.9%, against 13.5% for a simple method.</span></li>
+<li><a href="#pricing">Did the price cut pay off?</a><span>Not yet. Volume rose 37% and net revenue fell 19%.</span></li>
+<li><a href="#monitoring">How do you notice when a live model stops working?</a><span>Check it against real outcomes, not only its input data.</span></li>
+</ol>
+
+<section id="campaigns">
+<h2>Which campaigns really brought in customers?</h2>
+<p class="answer">Four of five did. The loan campaign lowered applications, yet the usual report would have credited it with 91.</p>
+<p class="setup">A bank sent email, SMS and app campaigns to 8,000 customers. In each one, 20% of the selected customers were held back at random and got no message. Comparing the two groups shows what the message itself caused. The usual report skips this step and credits the last campaign each customer received.</p>
+<div class="figs">
+<figure><figcaption>Applications per campaign</figcaption><div class="legend"><span><i style="background:var(--s2)"></i>Credited by the usual report</span><span><i style="background:var(--s1)"></i>Really caused by the campaign</span></div><svg id="c1" role="img" aria-label="Applications credited to and caused by each campaign"></svg><details><summary>See the numbers</summary><div class="tw" id="t1"></div></details></figure>
+<figure><figcaption>Who responds to the cashback card email <span>Extra applications per 100 customers. For 50+, the effect may be zero.</span></figcaption><svg id="c2" role="img" aria-label="Extra applications per 100 customers by age"></svg><details><summary>See the numbers</summary><div class="tw" id="t2"></div></details></figure>
+</div>
+<p class="next"><b>What I would do:</b> pause the loan campaign, aim the cashback card at customers under 40, and judge every campaign against customers who got no message. In total, the usual report credited 1,469 applications, when about 879 were really caused.</p>
+<p class="how">A sixth campaign, a dining offer, was measured on spending: SGD 150 more per cardholder in 30 days, almost all of it on dining.</p>
+<div class="links"><a href="https://github.com/GUOXIAOJUN0908/bank-campaign-analytics/blob/main/reports/campaign_report.md">Full report</a><a href="https://github.com/GUOXIAOJUN0908/bank-campaign-analytics">Code (SQL, Python)</a></div>
+</section>
+
+<section id="customer-value">
+<h2>Which customers should get an offer to stay?</h2>
+<p class="answer">The valuable ones at risk. Offers chosen by expected value earned more than they cost. The same number of offers sent to the riskiest customers lost money.</p>
+<p class="setup">The data covers 15,080 credit cards over 24 months. A model predicts which cards will be closed in the next three months. Each offer costs SGD 40, and is assumed to keep 30% of the customers who would have left. Expected value weighs the chance of leaving, what the customer is worth and the cost of the offer.</p>
+<div class="figs">
+<figure><figcaption>A small group brings in most of the value</figcaption><div class="legend"><span><i style="background:var(--s2)"></i>Share of cards, %</span><span><i style="background:var(--s1)"></i>Share of yearly value, %</span></div><svg id="c3" role="img" aria-label="Share of cards and share of value by customer group"></svg><details><summary>See the numbers</summary><div class="tw" id="t3"></div></details></figure>
+<figure><figcaption>Net value of 249 offers, SGD <span>By how the customers were chosen</span></figcaption><svg id="c4" role="img" aria-label="Net value of 249 offers by selection rule"></svg><details><summary>See the numbers</summary><div class="tw" id="t4"></div></details></figure>
+</div>
+<p class="next"><b>What I would do:</b> choose customers by expected value, and hold back a random group to measure how many the offer really keeps.</p>
+<p class="how">The 10% of cards with the highest risk scores held 40% of the closures in the next quarter, a period the model had not seen.</p>
+<div class="links"><a href="https://github.com/GUOXIAOJUN0908/card-portfolio-analytics/blob/main/reports/card_portfolio_report.md">Full report</a><a href="https://github.com/GUOXIAOJUN0908/card-portfolio-analytics">Code (SQL, Python)</a></div>
+</section>
+
+<section id="marketing-mix">
+<h2>Where should the marketing budget go?</h2>
+<p class="answer">Away from paid search. The ad platform claimed SGD 7.5 of sales per dollar spent. My estimate was 1.2, and the true value built into the data was 1.3.</p>
+<p class="setup">A coffee brand spends SGD 52 million over three years on six channels. I combined a statistical model with an eight-week test that paused search ads in six regions.</p>
+<div class="figs one">
+<figure><figcaption>Sales per dollar spent, SGD</figcaption><div class="legend"><span><i class="dot" style="background:var(--s2)"></i>Claimed by the platform</span><span><i class="dot" style="background:var(--s1)"></i>My estimate, with 90% range</span><span><i class="ring"></i>True value</span></div><svg id="c5" role="img" aria-label="Sales per dollar by channel: claimed, estimated and true"></svg><details><summary>See the numbers</summary><div class="tw" id="t5"></div></details></figure>
+</div>
+<p class="next"><b>What I would do:</b> move budget from paid search and display to YouTube and TikTok. With the same total spend, this adds about SGD 2.2 million of sales a year.</p>
+<p class="how">This dataset went well. Repeated on 60 new datasets, the method reached 75% of the best possible gain on average, and lost money in one.</p>
+<div class="links"><a href="https://github.com/GUOXIAOJUN0908/media-mix-modelling/blob/main/reports/mmm_report.md">Full report</a><a href="https://github.com/GUOXIAOJUN0908/media-mix-modelling">Code (Python, SQL)</a></div>
+</section>
+
+<section id="visitors">
+<h2>How many visitors will Singapore get next month?</h2>
+<p class="answer">The model forecasts arrivals from 28 markets, such as China, Indonesia and India. Its error since 2024 is 10.9%, against 13.5% for assuming the same month last year.</p>
+<p class="setup">Hotels, shops and events can use a forecast like this to plan staff and marketing. It must also say when it can no longer be trusted.</p>
+<div class="figs">
+<figure><figcaption>Visitor arrivals to Singapore per month, million</figcaption><svg id="c6" role="img" tabindex="0" aria-label="Monthly visitor arrivals to Singapore, January 2008 to September 2026"></svg><details><summary>See yearly totals</summary><div class="tw" id="t6"></div></details></figure>
+<figure><figcaption>Forecast error, one month ahead <span>Average miss as a share of actual arrivals</span></figcaption><div class="legend"><span><i style="background:var(--s2)"></i>Same month last year, %</span><span><i style="background:var(--s1)"></i>My model, %</span></div><svg id="c7" role="img" aria-label="Forecast error of the model and of a simple method"></svg></figure>
+</div>
+<p class="next"><b>Where it stops helping:</b> three months ahead, the model has been no better than the simple method since 2024. I would use it for next-month planning only.</p>
+<p class="how">In February 2024, visa-free travel between China and Singapore began and Lunar New Year fell in the same month. Arrivals from China were 327,000 against a forecast of 195,000. The monitoring raised an alert that same month.</p>
+<div class="links"><a href="https://github.com/GUOXIAOJUN0908/sg-visitor-arrivals-forecasting/blob/main/reports/RESULTS.md">Full results</a><a href="https://github.com/GUOXIAOJUN0908/sg-visitor-arrivals-forecasting">Code (Python)</a></div>
+</section>
+
+<section id="pricing">
+<h2>Did the price cut pay off?</h2>
+<p class="answer">Not yet. Over the six months after the cut, average monthly volume was 37% higher and net revenue 19% lower.</p>
+<p class="setup">A payment company lowered its price on transfers from Singapore to the Philippines in April 2026.</p>
+<div class="figs one">
+<figure><figcaption>Volume and net revenue <span>Average of the six months before the cut = 100</span></figcaption><svg id="c8" role="img" tabindex="0" aria-label="Volume and net revenue before and after the price cut"></svg><details><summary>See the numbers</summary><div class="tw" id="t8"></div></details></figure>
+</div>
+<p class="next"><b>What I would do:</b> review the price. The company now earns 0.88% of each dollar sent, down from 1.48%, so volume would need to grow by about 68% just to earn the same as before.</p>
+<p class="how">The figures come from a reporting database with 68 data models and automatic checks, reconciled with the company's ledger.</p>
+<div class="links"><a href="https://github.com/GUOXIAOJUN0908/payments-data-mart/blob/main/reports/finance_dashboard.md">Finance dashboard</a><a href="https://github.com/GUOXIAOJUN0908/payments-data-mart">Code (SQL, dbt)</a></div>
+</section>
+
+<section id="monitoring">
+<h2>How do you notice when a live model stops working?</h2>
+<p class="answer">Check it against real outcomes. When fraudsters changed tactics, this model went from catching 92% of fraud to 22%, while every check on its input data still looked normal.</p>
+<p class="setup">The model scores card payments in real time, and analysts review the riskiest 1% or so. The weekly check against confirmed fraud raised the alert.</p>
+<div class="figs one">
+<figure><figcaption>Share of fraud caught, %</figcaption><svg id="c9" role="img" aria-label="Share of fraud caught before the change, after it, and after retraining"></svg></figure>
+</div>
+<p class="next"><b>What I did:</b> retrained the model with ten days of new cases, tested it on later payments, and made the check on real outcomes a required step before each release.</p>
+<p class="how">Each code change runs 31 automatic tests, retrains the model, checks its quality, then builds and tests the service. 95% of payments are scored in about 12 milliseconds or less.</p>
+<div class="links"><a href="https://github.com/GUOXIAOJUN0908/bank-anti-fraud-project/blob/main/docs/rca/RCA-001-card-testing-drift.md">Incident report</a><a href="https://github.com/GUOXIAOJUN0908/bank-anti-fraud-project">Code (Python, Docker)</a></div>
+</section>
+
+<footer>All companies, customers and campaigns on this page are fictional, except the public visitor data. More projects: <a href="https://github.com/GUOXIAOJUN0908">github.com/GUOXIAOJUN0908</a></footer>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>
